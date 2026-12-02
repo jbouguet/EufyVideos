@@ -165,6 +165,8 @@ directories:
     - !join [*root_database_local, "/Batch080"]
     - !join [*root_database_local, "/Batch081"]
     - !join [*root_database_local, "/Batch082"]
+    - !join [*root_database_local, "/Batch083"]
+    - !join [*root_database_local, "/Batch084"]
 
   # Daily video archive
   backup: &backup
@@ -348,8 +350,27 @@ process_stories: true              # master switch; false skips every story rega
 # =============================================================================
 
 stories:
-  - name: '2026-11-14 - 2026-11-15'
+  - name: '2026-11-10 - Police activity'
     skip: false
+    selectors:
+      - date_regex: "2026-11-10"
+        time_range:
+          start: '19:45:00'
+          end: '19:50:00'
+        devices: ['Front Yard']
+  - name: '2026-11-22 - Police visit'
+    skip: true
+    selectors:
+      - date_regex: "2026-11-22" 
+        time_range:
+          start: '20:43:00'
+          end: '20:56:00'
+  - name: '2026-11-23'
+    skip: true
+    selectors:
+      - date_regex: "2026-11-23" 
+  - name: '2026-11-14 - 2026-11-15'
+    skip: true
     selectors:
       - date_range:
           start: '2026-11-14'
