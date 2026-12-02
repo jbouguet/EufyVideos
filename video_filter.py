@@ -152,6 +152,10 @@ class VideoSelector:
     weekdays: Optional[List[str]] = field(default=None)
     duration_range: Optional[DurationRange] = field(default=None)
     date_regex: Optional[str] = field(default=None)
+    # None = no filter; True = keep only police-flagged videos; False = keep only clean videos.
+    # Requires police_activity_cache.csv to be populated via police_processor.py.
+    # Videos not yet in the cache are excluded when this filter is active.
+    police_activity: Optional[bool] = field(default=None)
 
     # Placeholder for a new criteria for selection:
     # new_criteria: Optional[T] = None
@@ -352,6 +356,11 @@ class VideoSelector:
         # Handle date regex pattern
         date_regex = selector_dict.get("date_regex")
 
+        # Handle police_activity flag
+        police_activity = selector_dict.get("police_activity")
+        if police_activity is not None and not isinstance(police_activity, bool):
+            police_activity = str(police_activity).lower() == "true"
+
         # Placeholder for a new criteria for selection:
         # new_criteria = None
         # if "new_criteria" in selector_dict:
@@ -366,6 +375,7 @@ class VideoSelector:
             weekdays=weekdays,
             duration_range=duration_range,
             date_regex=date_regex,
+            police_activity=police_activity,
             # new_criteria=new_criteria,  # Placeholder for a new criteria for selection:\
         )
 
@@ -444,6 +454,15 @@ class VideoSelector:
                 if self._end_time is not None and video.time > self._end_time:
                     return False
 
+        # Check police_activity flag (most expensive — cache lookup on first use)
+        if self.police_activity is not None:
+            from police_activity_cache import get_global_cache
+            rec = get_global_cache().get(video.filename)
+            if rec is None:
+                return False  # unknown (unprocessed) → excluded
+            if rec.is_police != self.police_activity:
+                return False
+
         # Placeholder for checking a new criteria for selection:
         # if self.new_criteria is not None and (video does not pass self.new_criteria):
         #     return False
@@ -499,6 +518,9 @@ class VideoSelector:
                 output_str.append("Weekdays: []")
             else:
                 output_str.append(f"Weekdays: {', '.join(self.weekdays)}")
+
+        if self.police_activity is not None:
+            output_str.append(f"Police activity: {self.police_activity}")
 
         # Placeholder for logging a new criteria for selection:
         # if self.new_criteria is not None:
