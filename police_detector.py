@@ -21,6 +21,10 @@ import os
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+# Suppress ffmpeg HEVC decoder warnings ("[hevc @ ...] Could not find ref with POC N")
+# that flood the terminal when decoding Eufy's H.265 streams. Harmless noise.
+os.environ.setdefault("OPENCV_FFMPEG_CAPTURE_OPTIONS", "loglevel;quiet")
+
 import cv2
 import numpy as np
 from PIL import Image
