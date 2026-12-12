@@ -169,6 +169,9 @@ directories:
     - !join [*root_database_local, "/Batch084"]
     - !join [*root_database_local, "/Batch085"]
     - !join [*root_database_local, "/Batch086"]
+    - !join [*root_database_local, "/Batch087"]
+    - !join [*root_database_local, "/Batch088"]
+    - !join [*root_database_local, "/Batch089"]
 
   # Daily video archive
   backup: &backup
@@ -352,8 +355,24 @@ process_stories: true              # master switch; false skips every story rega
 # =============================================================================
 
 stories:
-  - name: '2026-12-02 Police visit from Chittra call'
+  - name: '2026-12-11 Police Caveman playing the piano'
     skip: false
+    selectors:
+      - date_regex: "2026-12-11"
+        time_range:
+          start: '22:15:00'
+          end: '22:30:00'
+        devices: ['Garage', 'Back Gate', 'Back Alleyway']
+  - name: '2026-12-08 Police Caveman in Van'
+    skip: false
+    selectors:
+      - date_regex: "2026-12-08"
+        time_range:
+          start: '19:20:00'
+          end: '19:45:00'
+        devices: ['Garage', 'Back Gate']
+  - name: '2026-12-02 Police visit from Chittra call'
+    skip: true
     selectors:
       - date_regex: "2026-12-02"
         time_range:
