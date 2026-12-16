@@ -554,16 +554,29 @@ def _concatenate_fragments(
             if fragment is not None:
                 f.write(f"file '{fragment}'\n")
 
+    # Encode to a local temp file first, then move it into place. Writing the
+    # MP4 muxer output directly into a cloud-synced folder (e.g. OneDrive File
+    # Provider) can fail with "Operation timed out" (-60) because the muxer
+    # seeks back to rewrite headers while the sync client holds the file.
+    import shutil
+    import tempfile
+
+    fd, temp_output = tempfile.mkstemp(suffix=os.path.splitext(output_file)[1] or ".mp4")
+    os.close(fd)
     try:
         concat_output = ffmpeg.input(filename=concat_file, format="concat", safe=0)
         output = ffmpeg.output(
             concat_output,
-            output_file,
+            temp_output,
             vcodec=vcodec,
             acodec="aac",
             r=target_fps,
         )
         ffmpeg.run(stream_spec=output, overwrite_output=True, capture_stderr=True)
+        if os.path.exists(output_file):
+            os.remove(output_file)
+        shutil.move(temp_output, output_file)
+        os.chmod(output_file, 0o644)
         logger.debug(f"Successfully concatenated all fragments into {output_file}")
 
         return VideoMetadata(full_path=output_file)
@@ -572,6 +585,9 @@ def _concatenate_fragments(
         logger.error("FFmpeg error during concatenation:")
         logger.error(e.stderr.decode())
         raise
+    finally:
+        if os.path.exists(temp_output):
+            os.remove(temp_output)
 
 
 class VideoGenerator:
