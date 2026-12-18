@@ -361,6 +361,25 @@ stories:
     skip: false
     selectors:
       - date_regex: "2026-12-[0-9]{2}"
+  # Example of the `activity` filter (see activity_filter.py and
+  # camera_topology.ACTIVITY_TYPES). Selectors pick dates/devices; the activity
+  # block keeps only videos from matching cross-camera episodes.
+  - name: '2026-12-xx Front door visitors (reliable)'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-[0-9]{2}"
+    activity:
+      types: ['street -> front door', 'front door -> street']
+      min_reliability: 0.9
+      max_duration_s: 600
+  - name: '2026-12-16 Police? (detector, unverified) front and driveway'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-16"
+        time_range:
+          start: '16:31:00'
+          end: '17:31:00'
+        devices: ['Balcony', 'Front Yard', 'Garage']
   - name: '2026-12-15 Remodeled Kitchen View'
     skip: true
     selectors:
@@ -440,6 +459,14 @@ stories:
           start: '16:34:30'
           end: '16:40:00'
         devices: ['Back Alleyway', 'Front Yard', 'Balcony']
+  - name: '2026-12-12 Police? (detector, unverified) driveway'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-12"
+        time_range:
+          start: '21:42:00'
+          end: '22:42:00'
+        devices: ['Balcony', 'Garage']
   - name: '2026-12-11 Police Caveman playing the piano'
     skip: true
     selectors:
@@ -456,6 +483,22 @@ stories:
           start: '19:20:00'
           end: '19:45:00'
         devices: ['Garage', 'Back Gate']
+  - name: '2026-12-08 Police? (detector, unverified) afternoon, service road'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-08"
+        time_range:
+          start: '14:08:00'
+          end: '14:28:00'
+        devices: ['Back Gate', 'Garage']
+  - name: '2026-12-06 Police? (detector, unverified) morning, service road'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-06"
+        time_range:
+          start: '07:38:00'
+          end: '07:48:00'
+        devices: ['Back Gate', 'Garage']
   - name: '2026-12-02 Police visit from Chittra call'
     skip: true
     selectors:
