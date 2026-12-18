@@ -173,6 +173,7 @@ directories:
     - !join [*root_database_local, "/Batch088"]
     - !join [*root_database_local, "/Batch089"]
     - !join [*root_database_local, "/Batch090"]
+    - !join [*root_database_local, "/Batch091"]
 
   # Daily video archive
   backup: &backup
