@@ -28,18 +28,46 @@ Usage examples:
 
   # Show ONLY events where ≥3 cameras fired:
   python police_events.py --min-devices 3
+
+  # Include daytime front-only incidents (tier C, hidden by default):
+  python police_events.py --min-tier C
+
+Incident tiers
+--------------
+Since the Balcony re-aim (2026-11-09) Balcony sees the street, so passing
+vehicles produce daytime Balcony + Front Yard flag clusters that are mostly
+not visits. Real visits to the right neighbors almost always reach the
+Garage / Back Gate cameras (driveway, service road). Each incident is tiered:
+
+  A  includes an anchor camera (Garage or Back Gate)       → probable visit
+  B  front cameras only, starting at night (16:30–07:00)   → possible visit
+  C  front cameras only, daytime                           → mostly street traffic
+
+The default report shows tiers A and B. Tier C still contains the occasional
+real daytime visit to the front (e.g. 2026-12-02 09:32), so check it with
+--min-tier C when looking for one.
 """
 
 import argparse
 from dataclasses import dataclass, field
-from datetime import datetime
-from typing import List, Optional
+from datetime import datetime, time
+from typing import List, Optional, Sequence, Tuple
 
 from logging_config import create_logger
 from police_activity_cache import DEFAULT_CACHE_PATH, PoliceActivityCache, PoliceActivityRecord
 from video_metadata import VideoMetadata
 
 logger = create_logger(__name__)
+
+ANCHOR_DEVICES: Tuple[str, ...] = ("Garage", "Back Gate")
+NIGHT_START = time(16, 30)
+NIGHT_END = time(7, 0)
+TIER_LABELS = {"A": "rear camera", "B": "front, night", "C": "front, day"}
+
+
+def is_night(t: time, start: time = NIGHT_START, end: time = NIGHT_END) -> bool:
+    """True if t falls in the [start, end) window, which may wrap past midnight."""
+    return (t >= start or t < end) if start > end else (start <= t < end)
 
 
 # ---------------------------------------------------------------------------
@@ -85,6 +113,18 @@ class PoliceIncident:
 
     def filenames(self) -> List[str]:
         return [r.filename for r in self.records]
+
+    def tier(
+        self,
+        anchor_devices: Sequence[str] = ANCHOR_DEVICES,
+        night_start: time = NIGHT_START,
+        night_end: time = NIGHT_END,
+    ) -> str:
+        """'A' if any anchor camera fired, else 'B' if it started at night, else 'C'."""
+        if set(self.devices) & set(anchor_devices):
+            return "A"
+        start = datetime.fromisoformat(self.start_time).time()
+        return "B" if is_night(start, night_start, night_end) else "C"
 
 
 # ---------------------------------------------------------------------------
@@ -140,9 +180,16 @@ def print_report(
     min_devices: int,
     start_date: Optional[str],
     end_date: Optional[str],
+    min_tier: str = "C",
+    anchor_devices: Sequence[str] = ANCHOR_DEVICES,
+    night_start: time = NIGHT_START,
+    night_end: time = NIGHT_END,
 ) -> None:
     total_flags = sum(1 for r in all_records if r.is_police)
-    qualifying = [inc for inc in incidents if inc.device_count >= min_devices]
+    multi = [inc for inc in incidents if inc.device_count >= min_devices]
+    tiers = {id(inc): inc.tier(anchor_devices, night_start, night_end) for inc in multi}
+    qualifying = [inc for inc in multi if tiers[id(inc)] <= min_tier]
+    hidden = len(multi) - len(qualifying)
 
     date_label = f"{start_date or 'all'} → {end_date or 'now'}"
     print(f"\n{'='*78}")
@@ -151,7 +198,15 @@ def print_report(
     print(f"  Time window : {window_minutes} min  |  Min cameras: {min_devices}")
     print(f"  Total flags : {total_flags:,}")
     print(f"  Incidents (all)      : {len(incidents):,}")
-    print(f"  Incidents (≥{min_devices} camera{'s' if min_devices>1 else ''}) : {len(qualifying):,}")
+    print(f"  Incidents (≥{min_devices} camera{'s' if min_devices>1 else ''}) : {len(multi):,}")
+    tier_counts = "  ".join(
+        f"{t}={sum(1 for i in multi if tiers[id(i)] == t)} ({TIER_LABELS[t]})" for t in "ABC"
+    )
+    print(f"  Tiers       : {tier_counts}")
+    print(
+        f"  Shown       : tiers A..{min_tier} = {len(qualifying):,}"
+        + (f"  ({hidden} hidden, use --min-tier C)" if hidden else "")
+    )
     flags_in_qualifying = sum(inc.flag_count for inc in qualifying)
     if total_flags:
         print(
@@ -178,7 +233,7 @@ def print_report(
         time_range = f"{inc.start_time[11:16]}–{inc.end_time[11:16]}"
         devices_str = ", ".join(inc.devices)
         print(
-            f"    {time_range} ({dur_str:>4})  "
+            f"    {tiers[id(inc)]}  {time_range} ({dur_str:>4})  "
             f"{'[' + str(inc.device_count) + ' cams]':>8}  "
             f"{devices_str:<52}  "
             f"{inc.flag_count:>3} flags  conf={inc.best_confidence:.2f}"
@@ -262,6 +317,19 @@ def parse_args() -> argparse.Namespace:
         "--min-devices", type=int, default=2, metavar="N",
         help="Minimum distinct cameras required to surface an incident (1 = all)",
     )
+    p.add_argument(
+        "--min-tier", choices=["A", "B", "C"], default="B",
+        help="Lowest incident tier to show: A = includes an anchor camera, "
+             "B = also front-only at night, C = everything",
+    )
+    p.add_argument(
+        "--anchor-devices", default=",".join(ANCHOR_DEVICES),
+        help="Comma-separated cameras whose presence makes an incident tier A",
+    )
+    p.add_argument(
+        "--night", default=f"{NIGHT_START:%H:%M}-{NIGHT_END:%H:%M}", metavar="HH:MM-HH:MM",
+        help="Night window for tier B (may wrap past midnight)",
+    )
     p.add_argument("--start-date", metavar="YYYY-MM-DD")
     p.add_argument("--end-date", metavar="YYYY-MM-DD")
     p.add_argument(
@@ -301,8 +369,14 @@ def main() -> None:
         )
         return
 
+    anchors = [d.strip() for d in args.anchor_devices.split(",") if d.strip()]
+    n0, n1 = (time.fromisoformat(x.strip()) for x in args.night.split("-"))
+
     incidents = cluster_flags(records, window_minutes=args.window)
-    qualifying = [inc for inc in incidents if inc.device_count >= args.min_devices]
+    qualifying = [
+        inc for inc in incidents
+        if inc.device_count >= args.min_devices and inc.tier(anchors, n0, n1) <= args.min_tier
+    ]
 
     print_report(
         incidents=incidents,
@@ -311,6 +385,10 @@ def main() -> None:
         min_devices=args.min_devices,
         start_date=args.start_date,
         end_date=args.end_date,
+        min_tier=args.min_tier,
+        anchor_devices=anchors,
+        night_start=n0,
+        night_end=n1,
     )
 
     if args.playlist:

@@ -41,6 +41,7 @@ from typing import Any, Dict, List, Optional
 import yaml
 from termcolor import colored
 
+from activity_filter import ActivityFilter
 from config import Config
 from dashboard import Dashboard
 from logging_config import create_logger
@@ -67,6 +68,8 @@ class Story:
         selectors (List[VideoSelector]): Criteria for selecting videos
         occupancy_status (Optional[List[str]]): List of occupancy statuses to include
             (e.g., ["OCCUPIED", "NOT_OCCUPIED", "UNKNOWN"])
+        activity (Optional[ActivityFilter]): Keep only videos from cross-camera activity
+            episodes matching these types / reliability (see activity_filter.py)
         video_generation (bool): Whether to create a composite video
         video_generation_config (VideoGenerationConfig): Settings for video generation
         tag_processing (bool): Whether to analyze and generate tags
@@ -79,6 +82,7 @@ class Story:
     skip: bool = False
     selectors: Optional[List[VideoSelector]] = None
     occupancy_status: Optional[List[str]] = field(default=None)
+    activity: Optional[ActivityFilter] = None
     video_generation: bool = False
     video_generation_config: VideoGenerationConfig = field(
         default_factory=VideoGenerationConfig
@@ -134,6 +138,7 @@ class Story:
             name=story_dict["name"],
             selectors=selectors,
             occupancy_status=occupancy_status,
+            activity=ActivityFilter.from_dict(story_dict["activity"]) if story_dict.get("activity") is not None else None,
             video_generation=story_dict.get("video_generation", False),
             video_generation_config=VideoGenerationConfig.from_dict(
                 story_dict.get("video_generation_config", {})
@@ -255,6 +260,13 @@ class Story:
                         f"Each occupancy status must be a string in story: {story_dict['name']}"
                     )
 
+        # Validate activity
+        if story_dict.get("activity") is not None:
+            try:
+                ActivityFilter.validate_dict(story_dict["activity"])
+            except ValueError as e:
+                raise ValueError(f"{e} (story: {story_dict['name']})") from e
+
         # Validate tag_processing
         if "tag_processing" in story_dict and not isinstance(
             story_dict["tag_processing"], bool
@@ -326,6 +338,10 @@ class Story:
             )
             videos = filtered_videos
 
+        # Filter by cross-camera activity episodes if specified
+        if self.activity is not None and videos:
+            videos = self.activity.apply(videos, videos_database)
+
         video_tags = VideoTags.from_videos(videos)
 
         # Calculate statistics
@@ -350,6 +366,11 @@ class Story:
             logger.info(
                 f"{colored('Occupancy Status:','light_cyan')} {', '.join(self.occupancy_status)}"
             )
+
+        if self.activity is not None:
+            logger.info(f"{colored('Activity:','light_cyan')}")
+            for line in self.activity.log_str():
+                logger.info(f"  - {line}")
 
         logger.info(f"{colored('Statistics:','light_cyan')}")
 
