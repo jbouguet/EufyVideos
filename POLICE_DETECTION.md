@@ -174,7 +174,7 @@ identical; only the classes, prompt, and label change.
 ## Cache File Location
 
 ```
-/Users/GZ5MCM/Documents/EufySecurityVideos/record/police_activity_cache.csv
+/Users/GZ5MCM/Movies/EufySecurityVideos/record/police_activity_cache.csv
 ```
 
 Schema: `filename, device, video_datetime, is_police, best_confidence, event_types, processed_at`

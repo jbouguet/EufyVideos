@@ -24,7 +24,7 @@ logger = create_logger(__name__)
 
 def backup_current_config():
     """Backup the current config file."""
-    config_path = "/Users/GZ5MCM/Documents/EufySecurityVideos/python/EufyVideos/analysis_config.yaml"
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis_config.yaml")
     backup_path = config_path + ".backup"
     shutil.copy2(config_path, backup_path)
     logger.info(f"Config backed up to: {backup_path}")
@@ -33,14 +33,14 @@ def backup_current_config():
 
 def restore_config(backup_path):
     """Restore config from backup."""
-    config_path = "/Users/GZ5MCM/Documents/EufySecurityVideos/python/EufyVideos/analysis_config.yaml"
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis_config.yaml")
     shutil.copy2(backup_path, config_path)
     logger.info("Config restored from backup")
 
 
 def modify_config_for_higher_resolution():
     """Modify config to use 384x384 resolution and clean output paths."""
-    config_path = "/Users/GZ5MCM/Documents/EufySecurityVideos/python/EufyVideos/analysis_config.yaml"
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis_config.yaml")
     
     with open(config_path, 'r') as f:
         content = f.read()
@@ -80,7 +80,7 @@ def run_person_recognition():
     """Run person recognition with current config."""
     from story_creator import StoryCreator
     
-    config_path = "/Users/GZ5MCM/Documents/EufySecurityVideos/python/EufyVideos/analysis_config.yaml"
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis_config.yaml")
     
     try:
         creator = StoryCreator(config_path)
