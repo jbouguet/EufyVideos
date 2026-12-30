@@ -359,6 +359,12 @@ process_stories: true              # master switch; false skips every story rega
 # =============================================================================
 
 stories:
+  - name: '2026-11-28 - 2026-11-29 check occupancy'
+    skip: true
+    selectors:
+      - date_range:
+          start: '2026-11-28'
+          end: '2026-11-29'
   - name: '2026-12-27 BW hitting Caveman piano'
     skip: true
     selectors:

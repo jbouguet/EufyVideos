@@ -207,7 +207,11 @@ class Occupancy:
         ("2026-10-07", "2026-11-07", OccupancyStatus.NOT_OCCUPIED),
         ("2026-11-08", "2026-11-14", OccupancyStatus.OCCUPIED),
         ("2026-11-15", "2026-11-15", OccupancyStatus.NOT_OCCUPIED),
-        ("2026-11-16", "2026-11-23", OccupancyStatus.OCCUPIED),
+        ("2026-11-16", "2026-11-28", OccupancyStatus.OCCUPIED),
+        ("2026-11-29", "2026-11-29", OccupancyStatus.NOT_OCCUPIED),
+        ("2026-11-30", "2026-12-17", OccupancyStatus.OCCUPIED),
+        ("2026-12-18", "2026-12-27", OccupancyStatus.NOT_OCCUPIED),
+        ("2026-12-28", "2026-12-31", OccupancyStatus.OCCUPIED),
    ]
 
     def __init__(
