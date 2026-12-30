@@ -297,9 +297,9 @@ if __name__ == "__main__":
             "human speech and suppressing background noise."
         )
         input_video = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/record/Batch057/T8600P1024260D5E_20260717215348.mp4"
+            "/Volumes/SSK Drive/record/Batch057/T8600P1024260D5E_20260717215348.mp4"
         )
-        output_video = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8600P1024260D5E_20260717215348_enhanced.mp4"
+        output_video = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8600P1024260D5E_20260717215348_enhanced.mp4"
 
         enhancer = AudioEnhancer(AudioEnhancementConfig(atten_lim_db=20.0))
         result = enhancer.enhance_video(
@@ -315,8 +315,8 @@ if __name__ == "__main__":
             "extracted once, then reused across atten_lim_db values, since "
             "neither depends on that parameter."
         )
-        input_dir = "/Users/GZ5MCM/Documents/EufySecurityVideos/record/Batch057/"
-        output_dir = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories"
+        input_dir = "/Volumes/SSK Drive/record/Batch057/"
+        output_dir = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories"
         input_videos = [
             "T8600P1023450AFB_20260717215240.mp4",
             "T8600P1024260D5E_20260717215348.mp4",

@@ -43,7 +43,7 @@ from logging_config import create_logger
 
 logger = create_logger(__name__)
 
-DEFAULT_VIDEOS = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/videos.csv"
+DEFAULT_VIDEOS = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/videos.csv"
 
 # Durations above this are metadata glitches (seen on Front Entrance: 15 h clips).
 MAX_VALID_DURATION_S = 600.0

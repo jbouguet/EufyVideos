@@ -523,7 +523,7 @@ def main():
     ]
     
     config_template_path = "/Users/GZ5MCM/Documents/EufySecurityVideos/python/EufyVideos/analysis_config.yaml"
-    output_dir = "/Users/GZ5MCM/Documents/EufySecurityVideos/record/person_recognition/resolution_comparison"
+    output_dir = "/Users/GZ5MCM/Movies/EufySecurityVideos/record/person_recognition/resolution_comparison"
     
     logger.info("🔍 CROP RESOLUTION COMPARISON")
     logger.info("=" * 60)

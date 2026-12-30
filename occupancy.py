@@ -799,14 +799,14 @@ if __name__ == "__main__":
     set_logger_level_and_format(logger, level=logging.DEBUG, extended_format=True)
 
     # Load video database
-    root_database = "/Users/GZ5MCM/Documents/EufySecurityVideos/record/"
+    root_database = "/Users/GZ5MCM/Movies/EufySecurityVideos/record/"
     metadata_files = [
         os.path.join(root_database, "archive_000.csv"),
         os.path.join(root_database, "archive_001.csv"),
         os.path.join(root_database, "archive_002.csv"),
         os.path.join(root_database, "backup.csv"),
     ]
-    out_dir: str = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories"
+    out_dir: str = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories"
 
     logger.info("Loading video database...")
     video_database = VideoDatabaseList(

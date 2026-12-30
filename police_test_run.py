@@ -21,7 +21,7 @@ from video_filter import DateRange, TimeRange, VideoFilter, VideoSelector
 
 logger = create_logger(__name__)
 
-OUTPUT_DIR = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/police"
+OUTPUT_DIR = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/police"
 CONFIG_FILE = "analysis_config.yaml"
 
 STORIES = [

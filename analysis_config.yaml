@@ -49,10 +49,10 @@
 # section is not read directly by the loader).
 directories:
   # Local raw video storage: holds only the most recent videos.
-  root_database_local: &root_database_local "/Users/GZ5MCM/Documents/EufySecurityVideos/record"
+  root_database_local: &root_database_local "/Users/GZ5MCM/Movies/EufySecurityVideos/record"
 
   # Generated story outputs (highlight videos, tag videos) are written here.
-  stories_output: &stories_output "/Users/GZ5MCM/Documents/EufySecurityVideos/stories"
+  stories_output: &stories_output "/Users/GZ5MCM/Movies/EufySecurityVideos/stories"
 
   # Remote raw video storage: the full historical archive (recent videos are
   # also duplicated locally, see root_database_local). Exactly one of these
@@ -70,10 +70,10 @@ directories:
   # Deep verification of the entire content of a remote storage
   #root_database_local: &root_database_local "/Volumes/Seagate Hub/EufySecurityVideos/EufyVideos/record"
   #root_database_remote: &root_database_remote "/Volumes/Seagate Hub/EufySecurityVideos/EufyVideos/record"
-  #stories_output: &stories_output "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/Seagate"
+  #stories_output: &stories_output "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/Seagate"
   #root_database_local: &root_database_local "/Volumes/SSK Drive/record"
   #root_database_remote: &root_database_remote "/Volumes/SSK Drive/record"
-  #stories_output: &stories_output "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/SSK"
+  #stories_output: &stories_output "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/SSK"
 
   # 2024 video archive
   archive_000: &archive_000
@@ -129,51 +129,53 @@ directories:
 
   # 2026 video archive
   archive_002: &archive_002
-    - !join [*root_database_local, "/Batch047"]
-    - !join [*root_database_local, "/Batch048"]
-    - !join [*root_database_local, "/Batch049"]
-    - !join [*root_database_local, "/Batch050"]
-    - !join [*root_database_local, "/Batch051"]
-    - !join [*root_database_local, "/Batch052"]
-    - !join [*root_database_local, "/Batch053"]
-    - !join [*root_database_local, "/Batch054"]
-    - !join [*root_database_local, "/Batch055"]
-    - !join [*root_database_local, "/Batch056"]
-    - !join [*root_database_local, "/Batch057"]
-    - !join [*root_database_local, "/Batch058"]
-    - !join [*root_database_local, "/Batch059"]
-    - !join [*root_database_local, "/Batch060"]
-    - !join [*root_database_local, "/Batch061"]
-    - !join [*root_database_local, "/Batch062"]
-    - !join [*root_database_local, "/Batch063"]
-    - !join [*root_database_local, "/Batch064"]
-    - !join [*root_database_local, "/Batch065"]
-    - !join [*root_database_local, "/Batch066"]
-    - !join [*root_database_local, "/Batch067"]
-    - !join [*root_database_local, "/Batch068"]
-    - !join [*root_database_local, "/Batch069"]
-    - !join [*root_database_local, "/Batch070"]
-    - !join [*root_database_local, "/Batch071"]
-    - !join [*root_database_local, "/Batch072"]
-    - !join [*root_database_local, "/Batch073"]
-    - !join [*root_database_local, "/Batch074"]
-    - !join [*root_database_local, "/Batch075"]
-    - !join [*root_database_local, "/Batch076"]
-    - !join [*root_database_local, "/Batch077"]
-    - !join [*root_database_local, "/Batch078"]
-    - !join [*root_database_local, "/Batch079"]
-    - !join [*root_database_local, "/Batch080"]
-    - !join [*root_database_local, "/Batch081"]
-    - !join [*root_database_local, "/Batch082"]
-    - !join [*root_database_local, "/Batch083"]
-    - !join [*root_database_local, "/Batch084"]
-    - !join [*root_database_local, "/Batch085"]
-    - !join [*root_database_local, "/Batch086"]
-    - !join [*root_database_local, "/Batch087"]
-    - !join [*root_database_local, "/Batch088"]
-    - !join [*root_database_local, "/Batch089"]
-    - !join [*root_database_local, "/Batch090"]
-    - !join [*root_database_local, "/Batch091"]
+    - !join [*root_database_remote, "/Batch047"]
+    - !join [*root_database_remote, "/Batch048"]
+    - !join [*root_database_remote, "/Batch049"]
+    - !join [*root_database_remote, "/Batch050"]
+    - !join [*root_database_remote, "/Batch051"]
+    - !join [*root_database_remote, "/Batch052"]
+    - !join [*root_database_remote, "/Batch053"]
+    - !join [*root_database_remote, "/Batch054"]
+    - !join [*root_database_remote, "/Batch055"]
+    - !join [*root_database_remote, "/Batch056"]
+    - !join [*root_database_remote, "/Batch057"]
+    - !join [*root_database_remote, "/Batch058"]
+    - !join [*root_database_remote, "/Batch059"]
+    - !join [*root_database_remote, "/Batch060"]
+    - !join [*root_database_remote, "/Batch061"]
+    - !join [*root_database_remote, "/Batch062"]
+    - !join [*root_database_remote, "/Batch063"]
+    - !join [*root_database_remote, "/Batch064"]
+    - !join [*root_database_remote, "/Batch065"]
+    - !join [*root_database_remote, "/Batch066"]
+    - !join [*root_database_remote, "/Batch067"]
+    - !join [*root_database_remote, "/Batch068"]
+    - !join [*root_database_remote, "/Batch069"]
+    - !join [*root_database_remote, "/Batch070"]
+    - !join [*root_database_remote, "/Batch071"]
+    - !join [*root_database_remote, "/Batch072"]
+    - !join [*root_database_remote, "/Batch073"]
+    - !join [*root_database_remote, "/Batch074"]
+    - !join [*root_database_remote, "/Batch075"]
+    - !join [*root_database_remote, "/Batch076"]
+    - !join [*root_database_remote, "/Batch077"]
+    - !join [*root_database_remote, "/Batch078"]
+    - !join [*root_database_remote, "/Batch079"]
+    - !join [*root_database_remote, "/Batch080"]
+    - !join [*root_database_remote, "/Batch081"]
+    - !join [*root_database_remote, "/Batch082"]
+    - !join [*root_database_remote, "/Batch083"]
+    - !join [*root_database_remote, "/Batch084"]
+    - !join [*root_database_remote, "/Batch085"]
+    - !join [*root_database_remote, "/Batch086"]
+    - !join [*root_database_remote, "/Batch087"]
+    - !join [*root_database_remote, "/Batch088"]
+    - !join [*root_database_remote, "/Batch089"]
+    - !join [*root_database_remote, "/Batch090"]
+    - !join [*root_database_remote, "/Batch091"]
+    - !join [*root_database_remote, "/Batch092"]
+    - !join [*root_database_remote, "/Batch093"]
 
   # Daily video archive
   backup: &backup
@@ -199,7 +201,7 @@ video_database_list:
 - force_video_directories_scanning: false
   video_metadata_file: !join [*root_database_local, "/archive_001.csv"]
   video_directories: *archive_001
-- force_video_directories_scanning: false
+- force_video_directories_scanning: false  # TEMP: rescan once to rewrite paths to SSK, then set back to false
   video_metadata_file: !join [*root_database_local, "/archive_002.csv"]
   video_directories: *archive_002
 - force_video_directories_scanning: true
@@ -357,6 +359,55 @@ process_stories: true              # master switch; false skips every story rega
 # =============================================================================
 
 stories:
+  - name: '2026-12-27 BW hitting Caveman piano'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-27"
+        time_range:
+          start: '18:29:00'
+          end: '18:31:00'
+        devices: ['Back Alleyway']
+    video_generation: true
+  - name: '2026-12-27 Caveman doing Yoga in our driveway'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-27"
+        time_range:
+          start: '13:39:00'
+          end: '14:50:00'
+        devices: ['Garage']
+  - name: '2026-12-27 BW yelling at Caveman'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-27"
+        time_range:
+          start: '00:00:00'
+          end: '00:05:00'
+        devices: ['Back Alleyway']
+  - name: '2026-12-26 Police visit'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-26"
+        time_range:
+          start: '23:29:00'
+          end: '23:31:00'
+        devices: ['Garage']
+  - name: '2026-12-22 Caveman bike stolen'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-22"
+        time_range:
+          start: '10:42:00'
+          end: '10:45:00'
+        devices: ['Garage']
+  - name: '2026-12-20 Police visit after BW yelling'
+    skip: true
+    selectors:
+      - date_regex: "2026-12-20"
+        time_range:
+          start: '19:49:00'
+          end: '20:10:00'
+        devices: ['Garage']
   - name: '2026-12-xx'
     skip: false
     selectors:
@@ -397,7 +448,7 @@ stories:
           end: '19:22:00'
         devices: ['Garage', 'Back Alleyway']
   - name: '2026-12-15 Greg selling the house'
-    skip: false
+    skip: true
     selectors:
       - date_regex: "2026-12-15"
         time_range:

@@ -57,7 +57,7 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument(
         "--output-dir",
-        default="/Users/GZ5MCM/Documents/EufySecurityVideos/stories/police",
+        default="/Users/GZ5MCM/Movies/EufySecurityVideos/stories/police",
         help="Directory to write results",
     )
     p.add_argument(

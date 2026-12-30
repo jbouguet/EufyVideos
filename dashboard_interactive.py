@@ -1081,9 +1081,9 @@ if __name__ == "__main__":
 
     # Refer to the configuration file analysis_config.yaml for following directory and file settings.
     # Video database location:
-    root_database = "/Users/GZ5MCM/Documents/EufySecurityVideos/record/"
+    root_database = "/Users/GZ5MCM/Movies/EufySecurityVideos/record/"
     # Output directory to save Stories:
-    stories_output = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories"
+    stories_output = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories"
 
     metadata_files = [
         os.path.join(root_database, "archive_000.csv"),

@@ -18,7 +18,7 @@ from logging_config import create_logger
 
 logger = create_logger(__name__)
 
-OUTPUT_DIR = "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/police"
+OUTPUT_DIR = "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/police"
 CONFIG_FILE = "analysis_config.yaml"
 
 JSON_FILES = [

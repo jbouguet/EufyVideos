@@ -863,7 +863,7 @@ if __name__ == "__main__":
             ),
         ]
         video_merged_sc: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/video_merged_sc.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/video_merged_sc.mp4"
         )
         # Single call of VideoGenerator.run() does fragment creation and concatenation.
         video_sc = VideoGenerator(
@@ -890,14 +890,14 @@ if __name__ == "__main__":
         video_fragments_config = [
             {
                 "video_in": "/Volumes/SSK Drive/record/Batch041/T8600P1023450AFB_20250923085351.mp4",
-                "video_out": "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/video1.mp4",
+                "video_out": "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/video1.mp4",
                 "offset": 8.0,
                 "duration": 14.0,
                 "roi": [0.08, 0.30, 0.19, 0.57],
             },
             {
                 "video_in": "/Volumes/SSK Drive/record/Batch041/T8600P1023450AFB_20250923085416.mp4",
-                "video_out": "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/video2.mp4",
+                "video_out": "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/video2.mp4",
                 "offset": 0.0,
                 "duration": 7.0,
                 "roi": [0.08, 0.30, 0.19, 0.57],
@@ -905,7 +905,7 @@ if __name__ == "__main__":
         ]
         # The final concatenated videos is then created from the list of video fragments.
         video_merged_mc: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/video_merged_mc.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/video_merged_mc.mp4"
         )
 
         # Individual video fragments are first created with different configurations.
@@ -936,10 +936,10 @@ if __name__ == "__main__":
             "/Volumes/SSK Drive/record/Batch043/T8162T1024354A8B_20251003021936.mp4"
         )
         video_h264: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8162T1024354A8B_20251003021936_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8162T1024354A8B_20251003021936_h264.mp4"
         )
         video_h265: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8162T1024354A8B_20251003021936_h265.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8162T1024354A8B_20251003021936_h265.mp4"
         )
         video_hevc_meta = VideoMetadata(full_path=video_hevc)
         h264_encoder = VideoGenerator()
@@ -964,10 +964,10 @@ if __name__ == "__main__":
             "/Volumes/SSK Drive/record/Batch044/T8160T1224250195_20251022121824.mp4"
         )
         video_h264: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8160T1224250195_20251022121824_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8160T1224250195_20251022121824_h264.mp4"
         )
         video_h265: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8160T1224250195_20251022121824_h265.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8160T1224250195_20251022121824_h265.mp4"
         )
         video_hevc_meta = VideoMetadata(full_path=video_hevc)
         h264_encoder = VideoGenerator()
@@ -988,18 +988,18 @@ if __name__ == "__main__":
         logger.info("*** EXAMPLE 5: Generate trash exchange video composite.")
 
         video1_hevc: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/record/Batch070/T8600P1023450AFB_20260922082740.mp4"
+            "/Volumes/SSK Drive/record/Batch070/T8600P1023450AFB_20260922082740.mp4"
         )
         video2_hevc: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/record/Batch070/T8600P1023450AFB_20260922175257.mp4"
+            "/Volumes/SSK Drive/record/Batch070/T8600P1023450AFB_20260922175257.mp4"
         )
 
         # Try to re-encode the input videos
         video1_h264: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8600P1023450AFB_20260922082740_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8600P1023450AFB_20260922082740_h264.mp4"
         )
         video2_h264: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/T8600P1023450AFB_20260922175257_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8600P1023450AFB_20260922175257_h264.mp4"
         )
         logger.info(VideoGenerator().run(VideoMetadata(full_path=video1_hevc), video1_h264))
         logger.info(VideoGenerator().run(VideoMetadata(full_path=video2_hevc), video2_h264))
@@ -1012,7 +1012,7 @@ if __name__ == "__main__":
         video_fragments_config = [
             {
                 "video_in": video1_hevc,
-                "video_out": "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/f1.mp4",
+                "video_out": "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/f1.mp4",
                 "offset": 0.0,
                 "duration": 6.0,
                 "roi": roi,
@@ -1020,7 +1020,7 @@ if __name__ == "__main__":
             },
             {
                 "video_in": video2_hevc,
-                "video_out": "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/f2.mp4",
+                "video_out": "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/f2.mp4",
                 "offset": 7.0,
                 "duration": 21.0,
                 "roi": roi,
@@ -1030,7 +1030,7 @@ if __name__ == "__main__":
         ]
         # The final concatenated videos is then created from the list of video fragments.
         video_merged_mc: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/nasty_trash.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/nasty_trash.mp4"
         )
 
         # Individual video fragments are first created with different configurations.
@@ -1067,7 +1067,7 @@ if __name__ == "__main__":
             logger.info(input_video)
 
         video_merged_mc2: str = (
-            "/Users/GZ5MCM/Documents/EufySecurityVideos/stories/nasty_trash2.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/nasty_trash2.mp4"
         )
         video_mc2 = VideoGenerator(
             VideoGenerationConfig(
@@ -1082,9 +1082,44 @@ if __name__ == "__main__":
         logger.info("Ouput video:")
         logger.info(video_mc2)
 
+    def run_example_6():
+        logger.info(
+            "*** EXAMPLE 6: Re-encoding a video using h264 and h265 video codecs."
+        )
+        video1_hevc: str = (
+            "/Volumes/SSK Drive/record/Batch093/T8600P1023450AFB_20261227182904.mp4"
+            #"/Volumes/SSK Drive/record/Batch093/T8600P1023450AFB_20261227182904.mp4"
+        )
+        video1_h264: str = (
+            #"/Volumes/SSK Drive//stories/T8600P1023450AFB_20261227182904_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8600P1023450AFB_20261227182904_h264.mp4"
+        )
 
+        video2_hevc: str = (
+            "/Volumes/SSK Drive/record/Batch093/T8600P1023450AFB_20261227183018.mp4"
+            #"/Volumes/SSK Drive/record/Batch093/T8600P1023450AFB_20261227183018.mp4"
+        )
+        video2_h264: str = (
+            #"/Volumes/SSK Drive//stories/T8600P1023450AFB_20261227183018_h264.mp4"
+            "/Users/GZ5MCM/Movies/EufySecurityVideos/stories/T8600P1023450AFB_20261227183018_h264.mp4"
+        )
+
+        h264_encoder = VideoGenerator()
+
+
+        video1_hevc_meta = VideoMetadata(full_path=video1_hevc)
+        video1_h264_meta = h264_encoder.run(video1_hevc_meta, video1_h264)
+        logger.info("Video original:")
+        logger.info(video1_hevc_meta)
+        logger.info("Video h264 encoded:")
+        logger.info(video1_h264_meta)
         
-
+        video2_hevc_meta = VideoMetadata(full_path=video2_hevc)
+        video2_h264_meta = h264_encoder.run(video2_hevc_meta, video2_h264)
+        logger.info("Video original:")
+        logger.info(video2_hevc_meta)
+        logger.info("Video h264 encoded:")
+        logger.info(video2_h264_meta)
 
 
     # Execute test examples
@@ -1092,4 +1127,5 @@ if __name__ == "__main__":
     #run_example_2()
     #run_example_3()
     #run_example_4()
-    run_example_5()
+    #run_example_5()
+    run_example_6()

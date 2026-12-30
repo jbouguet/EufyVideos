@@ -39,7 +39,7 @@ POLICE_DEVICES: List[str] = [
 ]
 
 DEFAULT_CACHE_PATH = (
-    "/Users/GZ5MCM/Documents/EufySecurityVideos/record/police_activity_cache.csv"
+    "/Users/GZ5MCM/Movies/EufySecurityVideos/record/police_activity_cache.csv"
 )
 
 _FIELDNAMES = [
