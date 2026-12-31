@@ -1,6 +1,8 @@
 # Police Detection System
 
-Documentation for the YOLO + CLIP police activity detector built over Nov 2026.
+← Back to [README](../README.md) · Related: [OBJECT_DETECTION.md](OBJECT_DETECTION.md), [CROSS_CAMERA_ACTIVITY.md](CROSS_CAMERA_ACTIVITY.md)
+
+Documentation for the YOLO + CLIP police activity detector built over Nov–Dec 2026.
 
 ---
 
@@ -38,7 +40,7 @@ Scans can be interrupted and resumed at any point.
 | `police_activity_cache.py` | WAL-based per-video cache (CSV). Append-only writes; last row per file wins. Module-level singleton used by `VideoSelector` for `police_activity` filter. |
 | `police_detector.py` | `PoliceDetector` + `PoliceDetectorConfig`. Two entry points: `process_video_with_tags()` (fast, uses pre-computed YOLO tags) and `process_video_direct()` (inline YOLO + CLIP, works without tags). |
 | `police_processor.py` | **Main CLI.** Incremental scan over a date range, recalibration, playlist export. See commands below. |
-| `police_events.py` | Multi-camera correlation: clusters cached flags into incidents, filters to those with ≥N cameras. Two modes: time-window (`--window`) and day-level (`--by-day`). |
+| `police_events.py` | Multi-camera correlation: clusters cached flags into incidents, keeps those with ≥N cameras and tiers them A/B/C (see [Incident tiers](#incident-tiers)). Two modes: time-window (`--window`) and day-level (`--by-day`). |
 
 ### Diagnostics and testing
 
@@ -93,8 +95,8 @@ python police_processor.py --recalibrate 'Corner Junction' 0.98 --recalibrate Ba
 # Compact the cache (remove duplicate WAL rows)
 python police_processor.py --compact
 
-# Generate a playlist of all flagged videos
-python police_processor.py --playlist ~/Desktop/police_all.m3u
+# Generate a playlist of all flagged videos (write under ~/Movies, never ~/Desktop or ~/Documents: OneDrive)
+python police_processor.py --playlist ~/Movies/EufySecurityVideos/stories/police/police_all.m3u
 
 # Multi-camera correlation — time-window view
 python police_events.py --window 30 --min-devices 2
@@ -102,12 +104,59 @@ python police_events.py --window 30 --min-devices 2
 # Multi-camera correlation — day-level view (more robust for sparse events)
 python police_events.py --by-day --min-devices 2
 
+# Include daytime front-only incidents (tier C, hidden by default), for a date range, as a playlist
+python police_events.py --min-tier C --start-date 2026-12-01 --playlist ~/Movies/EufySecurityVideos/stories/police/dec.m3u
+
 # Run regression test on confirmed events
 python police_test_run.py
 
 # Run pipeline on quiet days + police days (quick sanity check)
 python police_diagnose.py
 ```
+
+---
+
+## Incident tiers
+
+Since the Balcony re-aim (2026-11-09), Balcony sees the street. Passing vehicles therefore produce daytime Balcony + Front Yard flag clusters, and most of those are not visits. Real visits almost always reach the Garage or Back Gate cameras (driveway, service road). `police_events.py` assigns each incident a tier:
+
+| Tier | Rule | Meaning |
+|---|---|---|
+| A | Includes an anchor camera (`--anchor-devices`, default Garage and Back Gate) | Probable visit |
+| B | Front cameras only, starting at night (`--night`, default 16:30–07:00) | Possible visit |
+| C | Front cameras only, daytime | Mostly street traffic |
+
+The default `--min-tier B` shows tiers A and B. Use `--min-tier C` when looking for a daytime visit to the front (for example 2026-12-02 09:32). Other flags: `--window` (minutes, default 30), `--min-devices` (default 2), `--start-date`, `--end-date`, `--by-day`, `--playlist PATH`, `--cache`.
+
+`test_police_events.py` covers the tiers and the clustering with synthetic data.
+
+---
+
+## Using police flags in stories
+
+Any story selector can filter on the cache:
+
+```yaml
+  - name: '2026 police-flagged clips, Garage'
+    selectors:
+      - date_regex: "2026-.*"
+        devices: ['Garage']
+        police_activity: true     # false = only clips that were scanned and not flagged
+```
+
+Clips that have not been scanned yet are excluded whenever `police_activity` is set. Run `police_processor.py` first.
+
+---
+
+## Monthly routine
+
+```bash
+caffeinate -i python police_processor.py --start-date 2026-12-01   # scan the new clips (resumable)
+python police_processor.py --show-status
+python police_events.py --start-date 2026-12-01                     # review A/B incidents
+```
+
+Record new confirmed visits in the [Confirmed Events](#confirmed-events) table: they are the regression ground truth.
 
 ---
 
@@ -140,7 +189,7 @@ confirmed Nov-10 2026 foot-patrol crops).
    ```bash
    python police_vlm_detector.py --diagnostic
    ```
-   Reference crops are saved at `/tmp/officer_crops/` (confirmed officers) and `/tmp/quiet_crops/` (civilians).
+   The diagnostic reads reference crops from `/tmp/officer_crops/` (confirmed officers) and `/tmp/quiet_crops/` (civilians), and the paths can be overridden with flags. **These folders are gone** because `/tmp` is cleared on reboot. Re-extract person crops from the confirmed events (for example 2026-11-10 19:45–19:50, Front Yard) and from a quiet day, and store them somewhere durable such as `~/Movies/EufySecurityVideos/record/police_reference_crops/`.
 3. If diagnostic results are good, implement `process_video()` in `police_vlm_detector.py` following the TODO comment, then integrate into `police_processor.py`.
 
 ### Generalising to other detection tasks
@@ -176,6 +225,8 @@ identical; only the classes, prompt, and label change.
 ```
 /Users/GZ5MCM/Movies/EufySecurityVideos/record/police_activity_cache.csv
 ```
+
+The path is hard-coded in `police_activity_cache.py` (`DEFAULT_CACHE_PATH`); override it with `--cache`. Rebuilding the cache takes many hours of scanning, so back it up (see [DATA_MANAGEMENT.md](DATA_MANAGEMENT.md#backing-up-the-local-data)). The numbered `police_activity_cache.csv N.csv` files next to it are old snapshots, and nothing reads them.
 
 Schema: `filename, device, video_datetime, is_police, best_confidence, event_types, processed_at`
 

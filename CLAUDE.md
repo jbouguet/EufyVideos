@@ -6,39 +6,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Python library for managing, analyzing, and processing home security video collections from Eufy cameras. Covers video metadata management, YOLO-based object detection/tracking, person recognition (CLIP + ReID embeddings), occupancy detection, interactive dashboards, and composite video generation.
 
+## Documentation
+
+The full documentation starts at `README.md` (setup from scratch, routine operations, documentation map) and continues in `docs/`:
+`DATA_MANAGEMENT.md` (storage, backup → Batch → archive, devices.csv, occupancy), `STORIES.md` (config and story language, video generation, dashboards), `OBJECT_DETECTION.md`, `CROSS_CAMERA_ACTIVITY.md`, `POLICE_DETECTION.md`, `PERSON_RECOGNITION.md`, `TESTING.md` and `ROADMAP.md` (status, known issues, ideas).
+Keep these up to date when behavior changes, and keep their cross-links working.
+
 ## Setup & Environment
 
 - **Python 3.12** recommended (3.13 also supported; 3.11 and below not supported)
 - **ffmpeg** required: `brew install ffmpeg`
 - **Plotly 5.24.1** strictly required (6.x breaks graph orientations)
-- Virtual env: `python -m venv myenv && source myenv/bin/activate`
-- Install deps: `pip install -r requirements.txt`
+- Virtual env `myenv` in the repo: `/opt/homebrew/bin/python3.12 -m venv myenv && source myenv/bin/activate && pip install -r requirements.txt`
+- Optional DeepFilterNet (audio enhancement) is installed separately with `--no-deps`; see README §2.5. Never add it back to `requirements.txt` (its numpy<2 pin downgrades numpy).
 - Verify: `python -c "from version_config import verify_environment; verify_environment(raise_on_error=True)"`
 
-### Audio Enhancement Setup (DeepFilterNet)
+## Storage constraints (this laptop)
 
-Optional dependency used by `audio_enhancer.py` to isolate human speech and remove background noise from video audio tracks. Requires a separate install sequence — a plain `pip install -r requirements.txt` will not set this up correctly:
-
-```bash
-# 1. Install a Rust toolchain (one-time; needed to build DeepFilterNet's native extension)
-brew install rust
-
-# 2. Install DeepFilterNet without letting pip touch this project's numpy/torch versions.
-#    Its packaging metadata pins numpy<2.0, which conflicts with the numpy>=2.5 this
-#    project otherwise requires (scipy/opencv), even though it runs correctly against
-#    numpy 2.x in practice.
-pip install --no-deps deepfilternet deepfilterlib
-
-# 3. Install torchcodec, the backend torchaudio's load()/save() now require.
-pip install torchcodec
-```
-
-`audio_enhancer.py` also patches around two torchaudio APIs that DeepFilterNet 0.5.6 still targets but that were removed from modern torchaudio (`torchaudio.backend.common.AudioMetaData`, `torchaudio.info`). The patch is applied automatically on first use and is a no-op if those APIs are already present (e.g. with an older torchaudio).
+- Repo, local data and outputs live under `~/Movies/EufySecurityVideos/{python/EufyVideos,record,stories}`. Never write to `~/Documents` or `~/Desktop` (OneDrive-synced).
+- Raw clips are on `/Volumes/SSK Drive/record/BatchNNN` (backup copy on `/Volumes/Eufy Videos`). Corporate DLP blocks scripted file creation on USB drives ("Operation not permitted"). Code must not write to `/Volumes/...`, and the user copies files there with Finder.
 
 ## Running Tests
 
 ```bash
-# All tests
+# All tests (26, no video data needed; torch "Logging error" noise at exit is harmless)
 pytest
 
 # Single test file
@@ -67,6 +58,13 @@ python dashboard.py
 
 # Occupancy model training/inference
 python occupancy.py
+
+# Cross-camera activity report
+python activity_analysis.py
+
+# Police scan status / incidents
+python police_processor.py --show-status
+python police_events.py
 
 # Tag visualization (annotated video output)
 python tag_visualizer.py
@@ -106,6 +104,10 @@ analysis_config.yaml
 **Video Generation**: `video_generator.py` (`VideoGenerator` with `InputFragments`/`OutputVideo` configs for trimming, cropping, scaling, timestamp overlay), `story_creator.py` (`Story` class orchestrating the full workflow from YAML config), `audio_enhancer.py` (`AudioEnhancer` — optional DeepFilterNet-based post-process that takes a `VideoGenerator` output mp4 and produces a copy with the audio track denoised/voice-isolated; video stream is untouched)
 
 **Occupancy**: `occupancy.py` — three modes: `CALENDAR` (manual), `HEURISTIC` (activity thresholds), `ML_MODEL` (Decision Tree trained on daily activity features, saved as `occupancy_model.pkl`)
+
+**Cross-camera activity**: `camera_topology.py` (declared cameras/edges/changes, `ACTIVITY_TYPES`), `activity_analysis.py` (co-trigger coupling, false-positive streaks, episodes, HTML report from `stories/videos.csv`), `activity_model.py` (`ActivitySequenceModel` episode reliability), `activity_filter.py` (story `activity:` filter)
+
+**Police detection**: `police_processor.py` (scan CLI) → `police_detector.py` (YOLO + CLIP) → `police_activity_cache.py` (per-clip WAL cache, used by the `police_activity` selector) → `police_events.py` (multi-camera incidents, tiers A/B/C). `police_vlm_detector.py` is a VLM skeleton for officers on foot
 
 ### Design Patterns
 - **Singleton**: `Config` class

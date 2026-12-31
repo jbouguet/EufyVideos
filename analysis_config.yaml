@@ -201,7 +201,7 @@ video_database_list:
 - force_video_directories_scanning: false
   video_metadata_file: !join [*root_database_local, "/archive_001.csv"]
   video_directories: *archive_001
-- force_video_directories_scanning: false  # TEMP: rescan once to rewrite paths to SSK, then set back to false
+- force_video_directories_scanning: false
   video_metadata_file: !join [*root_database_local, "/archive_002.csv"]
   video_directories: *archive_002
 - force_video_directories_scanning: true
@@ -215,9 +215,14 @@ video_database_list:
 # active, merged production set. The commented-out entries are per-fps
 # experiments used to tune num_frames_per_second; they were produced by
 # the stories bracketed by "TAGS DATABASE - START/END" further below.
-tags_database: &tags_dir !join [*root_database_local, "/tags_database"]
-tag_database_files:
-- !join [*tags_dir, "/person_recognition_tags.json"]
+# The tag files live on the external archive drive (they were not copied to
+# the local record/ folder when it moved to ~/Movies in Dec 2026).
+# `person_recognition_tags.json` is currently missing from every drive, so it
+# is commented out; regenerate it (see docs/PERSON_RECOGNITION.md) before
+# re-enabling it. A missing tag file only logs a "Tag file not found" warning.
+tags_database: &tags_dir !join [*root_database_remote, "/tags_database"]
+tag_database_files: []  # add entries as `- !join [*tags_dir, "/<name>_tags.json"]`, and remove the []
+# - !join [*tags_dir, "/person_recognition_tags.json"]
 # - !join [*tags_dir, "/2024-11-18 - Backyard Planning - 5 videos_Yolo11x_Track_15fps_tags.json"]
 # - !join [*tags_dir, "/T8600P102338033E_20240930085536-T8600P1024260D5E_20241119181809_Yolo11x_Track_15.0fps_tags.json"]
 # - !join [*tags_dir, "/T8600P102338033E_20240930085536-T8600P1024260D5E_20241119181809_Yolo11x_Track_7.5fps_tags.json"]
@@ -278,6 +283,14 @@ process_stories: true              # master switch; false skips every story rega
 #                         one-sided bound.
 #         duration_range: {min, max} seconds, either side optional
 #         weekdays:       list of lowercase weekday names
+#         police_activity: true/false -- keep only videos the police
+#                         detector flagged (or did not flag); needs
+#                         police_activity_cache.csv, see docs/POLICE_DETECTION.md
+#   activity (block, default: no filter)
+#       Keep only videos that belong to matching cross-camera episodes
+#       (types, sequences, min_cameras, max_cameras, min_reliability,
+#       max_duration_s, exclude_false_positives). See
+#       docs/CROSS_CAMERA_ACTIVITY.md.
 #   occupancy_status (list, default: no filter)
 #       Further restricts the already-selected videos to dates whose
 #       computed occupancy is in this list: 'OCCUPIED', 'NOT_OCCUPIED',
@@ -341,7 +354,7 @@ process_stories: true              # master switch; false skips every story rega
 #       enhance_audio: run the final audio track through DeepFilterNet to
 #                      isolate speech and remove background noise (default:
 #                      false). Requires the optional DeepFilterNet dependency;
-#                      see CLAUDE.md "Audio Enhancement Setup". Video stream
+#                      see README.md "Optional: audio enhancement". Video stream
 #                      is unaffected; falls back to the original audio (with
 #                      a logged error) if the dependency isn't installed.
 #       audio_atten_lim_db: caps how much noise DeepFilterNet may remove, in

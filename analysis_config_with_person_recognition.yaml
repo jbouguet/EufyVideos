@@ -6,11 +6,13 @@
 directories:
   # Mac:
   root_database: &root_database "/Users/GZ5MCM/Movies/EufySecurityVideos/record"
+  # Raw batches and tag files live on the external archive drive.
+  root_database_remote: &root_database_remote "/Volumes/SSK Drive/record"
   stories_output: &stories_output "/Users/GZ5MCM/Movies/EufySecurityVideos/stories"
   
-  tags_database: &tags_dir !join [*root_database, "/tags_database"]
+  tags_database: &tags_dir !join [*root_database_remote, "/tags_database"]
   batch_dirs: &batch_dirs
-    - !join [*root_database, "/Batch022"]  # Simplified for demo
+    - !join [*root_database_remote, "/Batch022"]  # Simplified for demo
 
 # Person Recognition Database Configuration
 person_recognition:
@@ -21,7 +23,7 @@ person_recognition:
 # Video database configuration (same as original)
 video_database_list:
 - force_video_directories_scanning: false
-  video_metadata_file: !join [*root_database, "/videos_in_batches.csv"]
+  video_metadata_file: !join [*root_database, "/demo_Batch022.csv"]  # created by scanning Batch022 on first run
   video_directories: *batch_dirs
 
 # Enhanced tag database files (will include person recognition data)

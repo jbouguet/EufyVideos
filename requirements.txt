@@ -35,8 +35,10 @@ google-cloud-videointelligence>=2.11.0
 # requires (scipy/opencv), even though they run correctly against numpy 2.x in
 # practice. See CLAUDE.md "Audio Enhancement Setup" for the full install
 # sequence (also requires a Rust toolchain to build the native extension).
-deepfilternet==0.5.6
-deepfilterlib==0.5.6
+# Install these two by hand (see note above); listing them here would make
+# `pip install -r requirements.txt` downgrade numpy to 1.x and break opencv/scipy.
+# deepfilternet==0.5.6
+# deepfilterlib==0.5.6
 torchcodec>=0.15.0
 
 # Development and testing tools

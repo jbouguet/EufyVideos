@@ -1,5 +1,9 @@
 # Track Data Structure Analysis and Track-Level Clustering
 
+← Back to [PERSON_RECOGNITION.md](PERSON_RECOGNITION.md) · [README](../README.md)
+
+> Analysis notes from mid-2025, run on 7 sample clips. The data folders listed below no longer exist and must be regenerated (see [PERSON_RECOGNITION.md](PERSON_RECOGNITION.md#current-status-dec-2026)).
+
 ## Executive Summary
 
 This analysis examines the current track data structure in the EufySecurityVideos system to understand how to create track-level clusters for manual labeling. The analysis reveals a straightforward structure where each track_id represents a single person detection, making track-level clustering ideal for manual labeling workflows.

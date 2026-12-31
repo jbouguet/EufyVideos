@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # Define the root directory
+# Folder of .mp4 files to inspect/rename -- edit before running.
 root_directory="/Users/GZ5MCM/Movies/EufySecurityVideos/record/extra"
 
 # Flag for executing file renaming
@@ -11,7 +12,7 @@ devices_csv_path="$(dirname "$0")/devices.csv"
 
 # Load devices from the devices.csv file
 # Requirements for devices.csv:
-# 1. File format: CSV with two columns - "Serial" and "Device"
+# 1. File format: CSV with columns Serial,Device,start_date,end_date (only the first two are used here)
 # 2. File location: Same directory as this config.py file
 # 3. Order: The order of devices in the CSV file is preserved and used for plotting
 # 4. The header row Serial,Device is expected in the CSV file
@@ -28,7 +29,7 @@ load_devices_from_csv() {
 	fi
 	
 	# Read the CSV file and populate the devices array
-	while IFS=',' read -r serial name || [ -n "$serial" ]; do
+	while IFS=',' read -r serial name _dates || [ -n "$serial" ]; do
 		# Skip the header row
 		if [ $line_number -eq 0 ]; then
 			if [ "$serial" != "Serial" ] || [ "$name" != "Device" ]; then
