@@ -56,7 +56,7 @@ Clip filenames come straight from Eufy: `<SERIAL>_<YYYYMMDDHHMMSS>.mp4`, for exa
 |---|---|---|---|---|
 | `archive_000` | Apr–Dec 2024 | Batch001–026 | `archive_000.csv` | ~52,000 |
 | `archive_001` | 2025 | Batch027–046 | `archive_001.csv` | ~69,000 |
-| `archive_002` | 2026 | Batch047–093 | `archive_002.csv` | ~122,000 |
+| `archive_002` | 2026 (complete) | Batch047–094 | `archive_002.csv` | ~123,600 |
 | `backup` | newest | `record/backup` | `backup.csv` | ~1,200 |
 
 Each entry of `video_database_list` in `analysis_config.yaml` loads one archive:
@@ -92,6 +92,8 @@ Do this when `record/backup/` holds about 2,000 clips (check with `ls ~/Movies/E
 8. Commit: `git commit -am "Added BatchNNN"`.
 
 ### Starting a new yearly archive
+
+`archive_002` (2026) was closed with Batch094, which runs through 2026-12-31. 2027 clips start in `backup` and go into `archive_003`, beginning with Batch095.
 
 On the first promotion of a new year (for example 2027, which becomes `archive_003`):
 

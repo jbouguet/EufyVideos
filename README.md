@@ -42,13 +42,13 @@ Everything lives under `~/Movies/EufySecurityVideos`. **Do not use `~/Documents`
 │   ├── backup/                 # newest clips copied from the HomeBase, not yet in a Batch
 │   ├── archive_000.csv         # metadata cache: 2024 archive (Batch001–026)
 │   ├── archive_001.csv         # metadata cache: 2025 archive (Batch027–046)
-│   ├── archive_002.csv         # metadata cache: 2026 archive (Batch047–093)
+│   ├── archive_002.csv         # metadata cache: 2026 archive (Batch047–094, complete)
 │   ├── backup.csv              # metadata cache for backup/ (rebuilt on every run)
 │   └── police_activity_cache.csv   # police detector results, one row per clip
 └── stories/                    # every generated output (playlists, dashboards, videos, reports)
 
 /Volumes/SSK Drive/record/      # primary external archive (exFAT USB drive)
-├── Batch001 … Batch093/        # raw .mp4 clips, ~2,000 per Batch
+├── Batch001 … Batch094/        # raw .mp4 clips, ~2,000 per Batch
 └── tags_database/              # saved YOLO tag files (*_tags.json)
 
 /Volumes/Eufy Videos/record/    # backup copy of the current year's Batches (Batch047+)
