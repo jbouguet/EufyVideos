@@ -176,6 +176,7 @@ directories:
     - !join [*root_database_remote, "/Batch091"]
     - !join [*root_database_remote, "/Batch092"]
     - !join [*root_database_remote, "/Batch093"]
+    - !join [*root_database_remote, "/Batch094"]
 
   # Daily video archive
   backup: &backup
@@ -385,7 +386,7 @@ stories:
           end: '10:34:00'
         devices: ['Garage']
   - name: '2026-12-27 - 2026-12-28 - Caveman Piano Journey'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-27"
         time_range:
@@ -412,7 +413,7 @@ stories:
       input_fragments:
         normalized_crop_roi: [0.0, 0.1, 0.29, 0.66]
   - name: '2026-12-27 BW hitting Caveman piano'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-27"
         time_range:
@@ -424,7 +425,7 @@ stories:
       input_fragments:
         normalized_crop_roi: [0.0, 0.1, 0.29, 0.66]
   - name: '2026-12-27 - 2026-12-27 - Before and after piano hit'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-27"
         time_range:
@@ -442,13 +443,13 @@ stories:
           end: '10:11:00'
         devices: ['Back Alleyway']
   - name: '2026-11-28 - 2026-11-29 check occupancy'
-    skip: true
+    skip: false
     selectors:
       - date_range:
           start: '2026-11-28'
           end: '2026-11-29'
   - name: '2026-12-27 Caveman doing Yoga in our driveway'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-27"
         time_range:
@@ -456,7 +457,7 @@ stories:
           end: '14:50:00'
         devices: ['Garage']
   - name: '2026-12-27 BW yelling at Caveman'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-27"
         time_range:
@@ -464,7 +465,7 @@ stories:
           end: '00:05:00'
         devices: ['Back Alleyway']
   - name: '2026-12-26 Police visit'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-26"
         time_range:
@@ -472,7 +473,7 @@ stories:
           end: '23:31:00'
         devices: ['Garage']
   - name: '2026-12-22 Caveman bike stolen'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-22"
         time_range:
@@ -480,7 +481,7 @@ stories:
           end: '10:45:00'
         devices: ['Garage']
   - name: '2026-12-20 Police visit after BW yelling'
-    skip: true
+    skip: false
     selectors:
       - date_regex: "2026-12-20"
         time_range:
