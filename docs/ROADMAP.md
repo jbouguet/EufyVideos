@@ -29,7 +29,7 @@ This is a snapshot of where each feature stands (end of December 2026), with the
 
 - **Person-recognition data is missing.** `record/person_recognition/` and `person_recognition_tags.json` are not on the laptop or on either drive. The `tag_database_files` entry was commented out in Dec 2026.
 - **Hard-coded paths.** The archive CSV list is repeated in 8 scripts. The police cache, `videos.csv` and the person-recognition roots are also hard-coded (README §5). Each new yearly archive means editing those files. A shared helper that reads `analysis_config.yaml` would remove this.
-- **The local caches have no automatic backup.** `archive_002.csv` and `police_activity_cache.csv` are only on the laptop ([DATA_MANAGEMENT](DATA_MANAGEMENT.md#backing-up-the-local-data)).
+- **The local caches are backed up by hand.** Copy them to both drives with Finder after changes ([DATA_MANAGEMENT](DATA_MANAGEMENT.md#backing-up-the-local-data)). They were last verified in sync on 2027-01-01.
 - **The `/tmp` officer reference crops are gone.** They are needed before resuming the VLM officer detector.
 - `tag_processor.py`'s `__main__` demo expects `record/videos_in_batches.csv`, which no longer exists.
 - `Yolo10*` model names map to `yolo10*.pt`, while Ultralytics publishes `yolov10*.pt`. This is untested.

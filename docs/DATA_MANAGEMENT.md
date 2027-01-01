@@ -178,10 +178,20 @@ The `record/` folder also holds old snapshot copies `police_activity_cache.csv N
 
 ## Backing up the local data
 
-The raw clips have two copies (SSK and Eufy Videos), but the local `record/` caches exist mostly on the laptop. `archive_002.csv` in particular is not on either drive. After each Batch promotion, or each month, use **Finder** to copy these to a backup folder on the SSK drive, for example `/Volumes/SSK Drive/record/`:
+The raw clips have two copies (SSK and Eufy Videos). The local `record/` caches must be copied by hand. After each Batch promotion, and after each police scan, use **Finder** to copy these to `/Volumes/SSK Drive/record/` and `/Volumes/Eufy Videos/record/`:
 
 - `record/archive_00N.csv`
 - `record/police_activity_cache.csv`
+
+Last verified on 2027-01-01: all archive CSVs, including `archive_002.csv` with Batch094, and the police cache were identical on both drives.
+
+To check that the copies match:
+
+```bash
+for f in archive_000.csv archive_001.csv archive_002.csv police_activity_cache.csv; do
+  cmp -s ~/Movies/EufySecurityVideos/record/$f "/Volumes/SSK Drive/record/$f" && echo "$f ok" || echo "$f DIFFERS"
+done
+```
 
 They save hours of rescanning when you rebuild on a new Mac (see README §2.6).
 
